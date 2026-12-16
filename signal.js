@@ -12,7 +12,7 @@ let width, height, size, samples, frame, lastFrame
 let phase = 0
 let targetPhase = 0
 let active = 0
-const mix = [1, 0, 0, 0, 0]
+const mix = [1, ...projects.map(() => 0)]
 const pointer = {x: 0, y: 0, tx: 0, ty: 0}
 const holds = new Map()
 const ripples = []
@@ -87,6 +87,9 @@ function wave(now) {
   const narrow = width < 660
   const count = narrow ? 20 : 36
   const angle = pointer.x * 1.7 + phase
+  // Match each shape to its project even when the grid gets reordered.
+  const weights = {}
+  projects.forEach((button, i) => weights[button.dataset.project] = mix[i+1])
   const pulses = pulsesAt(now)
   const radius = Math.max(.14, 28 / size)
   for (const s of samples) {
@@ -122,13 +125,14 @@ function wave(now) {
     for (const s of samples) {
       const {x, t, arch, spike} = s
       const v = t*2.2 + angle
-      // Crossfade the normal trace, radar, layers, arches and EEG shapes.
+      // The Bruin trace echoes the rings in the centre of the paw.
       let y = 0
       if (mix[0]) y += mix[0] * (.6*sin(v+twist*x*1.7)+.39*sin(t*3.1-twist+angle))
-      if (mix[1]) y += mix[1] * (.86*cos(v*2.15+twist)+.2*k)
-      if (mix[2]) y += mix[2] * (.55*sin(v*1.3+twist*.38)+.48*k)
-      if (mix[3]) y += mix[3] * ((arch*1.45-.55)*cos(twist*.67)+.29*k)
-      if (mix[4]) y += mix[4] * (spike*.82+.22*sin(v*4+twist)+.15*k)
+      if (weights.alertgym) y += weights.alertgym * (.86*cos(v*2.15+twist)+.2*k)
+      if (weights.along) y += weights.along * (.55*sin(v*1.3+twist*.38)+.48*k)
+      if (weights.bruin) y += weights.bruin * (.84*k*cos((Math.abs(t)-1.42)*3.5)+.21*sin(5*t+angle+twist))
+      if (weights.stanford) y += weights.stanford * ((arch*1.45-.55)*cos(twist*.67)+.29*k)
+      if (weights.speakeeg) y += weights.speakeeg * (spike*.82+.22*sin(v*4+twist)+.15*k)
       const value = s.spread*y + s.bend
       // Compress only the peaks that would otherwise clip the canvas.
       const limit = Math.abs(value) - 1

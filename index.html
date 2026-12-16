@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aaroosh Balakrishnan, computer engineering at UCLA. Agentic behavior detection, Along, Stanford Medicine and SpeakEEG.">
+  <meta name="description" content="Aaroosh Balakrishnan, computer engineering at UCLA. AlertGym, Along, Bruin Strategy, Stanford Medicine and SpeakEEG.">
   <meta name="theme-color" content="#f4f7fc">
   <title>Aaroosh Balakrishnan</title>
   <link rel="icon" type="image/png" href="assets/aaroosh.png">
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="signal.js"></script>
+  <link rel="stylesheet" href="styles.css?v=bruin">
+  <script defer src="signal.js?v=bruin"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -53,6 +53,11 @@
         <strong>Along</strong>
         <span class="desc">Scheduling by text</span>
       </button>
+      <button class="project" aria-haspopup="dialog" data-project="bruin">
+        <span class="sprite" aria-hidden="true"></span>
+        <strong>Bruin Strategy</strong>
+        <span class="desc">Technical consulting for ai.io</span>
+      </button>
       <button class="project" aria-haspopup="dialog" data-project="stanford">
         <span class="sprite" aria-hidden="true"></span>
         <strong>Stanford Medicine</strong>
@@ -77,6 +82,11 @@
       <article id="along" hidden>
         <p>I’m building Along, an agent harness that turns a team’s text messages into a draft work schedule.</p>
         <p>Say someone texts “I can’t work Saturday” and later adds “Actually, Saturday morning works.” Along remembers the correction. It checks the team’s availability against staffing rules and shows the manager which shifts still need someone.</p>
+      </article>
+      <article id="bruin" hidden>
+        <p>I’m a technical consultant at Bruin Strategy, where I work with ai.io, a company that uses AI to analyze athletic performance from video.</p>
+        <p>I help develop ai.io’s sports analysis tool and shape its go-to-market strategy.</p>
+        <a href="https://www.ai.io/" target="_blank" rel="noopener">Explore ai.io<svg aria-hidden="true"><use href="#external"/></svg></a>
       </article>
       <article id="stanford" hidden>
         <p>At Stanford Medicine, I worked with families and researchers on a clinical trials app for people with SYNGAP1-related disorders. Families can log seizures, symptoms and readings from wearable devices between clinic visits.</p>
