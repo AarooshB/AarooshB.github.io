@@ -1,0 +1,252 @@
+@font-face {
+  font-family:"Caveat";
+  src:url("assets/caveat.woff2") format("woff2");
+  font-display:swap;
+}
+:root {
+  --ice:#f4f7fc;
+  --ink:#101e3d;
+  --blue:#1545d3;
+  --small:#455975;
+  --space:clamp(24px,5.6vw,110px);
+  --stage:clamp(155px,min(18vw,25.6svh),340px);
+  font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  background:var(--ice);
+  color:var(--ink);
+}
+* {box-sizing:border-box}
+body,h1,h2,p {margin:0}
+body {
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  background:radial-gradient(#526fa31f .7px, transparent .95px) center/20px 20px;
+}
+button,a {
+  color:inherit;
+  font:inherit;
+  padding:0;
+  border:0;
+  background:none;
+  text-decoration:none;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+:focus-visible {outline:2px solid var(--blue);outline-offset:6px}
+a svg {width:.71em;height:.71em;margin-left:.28em;vertical-align:.05em}
+header,nav {display:flex;align-items:center}
+header {
+  justify-content:space-between;
+  padding:clamp(18px,3.6vh,66px) var(--space) 0;
+  font-size:clamp(16px,1.22vw,22px);
+  font-weight:500;
+  letter-spacing:-.025em;
+}
+.name {font-weight:700;font-size:1.12em;letter-spacing:-.045em}
+nav {gap:2.1em}
+nav>* {padding-block:8px;letter-spacing:inherit}
+nav>*:hover {color:var(--blue)}
+main {
+  text-align:center;
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  justify-content:space-evenly;
+  gap:clamp(28px,5.2svh,90px);
+  padding:clamp(16px,2.7svh,70px) 0 clamp(42px,6.5svh,128px);
+}
+.stage {
+  height:var(--stage);
+  position:relative;
+  display:grid;
+  place-items:center;
+  isolation:isolate;
+}
+#signal {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  touch-action:none;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#signal:active {cursor:grabbing}
+#signal:focus-visible {outline-offset:-4px}
+.portrait {
+  width:calc(.81 * var(--stage));
+  aspect-ratio:1;
+  display:block;
+  position:relative;
+  border-radius:50%;
+}
+.portrait img {display:block;width:100%;height:100%;pointer-events:none;user-select:none}
+.portrait:hover img {filter:drop-shadow(0 3px 0 #143dc736)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .portrait img {transition:transform .24s ease-out}
+  .portrait:hover img {transform:rotate(-5deg)}
+  .portrait:hover ~ .ball:not(.playing) {
+    visibility:visible;
+    transform:translate(0,-46%);
+  }
+}
+.ball,.score {position:absolute;pointer-events:none;visibility:hidden;top:0;left:50%;z-index:3}
+.ball {width:clamp(26px,2.75vw,50px);margin-left:clamp(-25px,-1.375vw,-13px)}
+.score {left:calc(50% + var(--stage) * .37);color:var(--blue);font:700 22px Menlo,monospace}
+.score:not(:empty) {visibility:visible}
+h1 {
+  font:normal clamp(56px,min(6.4vw,9.6svh),144px)/1.12 "Bradley Hand","Caveat","Segoe Print",cursive;
+  letter-spacing:-.048em;
+  transform:rotate(-2deg);
+  width:fit-content;
+  margin:.05em auto .18em;
+}
+.intro p {
+  font-size:clamp(18px,1.49vw,30px);
+  line-height:1.42;
+  letter-spacing:-.025em;
+  padding:0 22px;
+  text-wrap:balance;
+}
+.projects {
+  width:min(91vw,1540px);
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  align-items:start;
+}
+.project {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  padding:0 6px;
+  justify-self:stretch;
+}
+.sprite {
+  display:block;
+  width:clamp(132px,min(15.2vw,23.2svh),286px);
+  aspect-ratio:1;
+  background-image:url(assets/projects.png);
+  background-size:200% 200%;
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 6px 0 #183b7818);
+  margin-bottom:clamp(8px,1.13vw,28px);
+  transform:rotate(var(--tilt)) scale(var(--scale,1));
+  transition:transform .34s cubic-bezier(.16,.83,.31,1.35),filter .34s;
+}
+[data-project=alertgym] .sprite {--tilt:-8deg;--scale:1.04;background-position:left top}
+[data-project=along] .sprite {--tilt:6deg;--scale:1.05;background-position:right top}
+[data-project=stanford] .sprite {--tilt:-4deg;--scale:.97;background-position:left bottom}
+[data-project=speakeeg] .sprite {--tilt:7deg;background-position:right bottom}
+.project:nth-child(even) {margin-top:-1.7vw}
+.project strong {
+  font:600 clamp(18px,1.56vw,32px)/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.038em;
+}
+.desc {
+  font-size:clamp(14px,1.14vw,23px);
+  color:var(--small);
+  line-height:1.32;
+  margin-top:.4em;
+  letter-spacing:-.012em;
+  text-wrap:balance;
+}
+.project:focus-visible strong {color:var(--blue)}
+.project:focus-visible .sprite {
+  transform:translateY(-8%) rotate(0) scale(1.09);
+}
+@media(hover:hover){
+  .project:hover .sprite {transform:translateY(-8%) rotate(0) scale(1.09);filter:drop-shadow(0 11px 1px #183b7818)}
+  .project:hover strong {color:var(--blue)}
+}
+#papers,#project-notes {
+  border:none;
+  background:var(--ice);
+  color:var(--ink);
+  box-shadow:0 16px 68px #12234433;
+  max-height:90dvh;
+  overscroll-behavior:contain;
+}
+#papers::backdrop,#project-notes::backdrop {background:#14244555;backdrop-filter:blur(3px)}
+html:has(#project-notes[open]) {overflow:hidden}
+#project-notes {width:min(92vw,540px);padding:0}
+.page {
+  padding:clamp(24px,5vw,40px);
+  font-size:clamp(16px,1.4vw,18px);
+  letter-spacing:-.013em;
+  line-height:1.48;
+}
+#project-title {
+  display:flex;
+  align-items:center;
+  gap:.44em;
+  padding-right:32px;
+  font-size:clamp(26px,4vw,36px);
+  line-height:1.06;
+  letter-spacing:-.05em;
+}
+#project-title .sprite {
+  width:1.95em;
+  flex-shrink:0;
+  margin:0;
+  filter:drop-shadow(0 3px 0 #183b7818);
+}
+#project-notes p {margin-top:1em;text-wrap:pretty}
+#project-notes a {
+  display:inline-block;
+  margin-top:1.25em;
+  color:var(--blue);
+  font-weight:500;
+  text-decoration:underline;
+  text-underline-offset:.18em;
+}
+#project-notes a:hover {text-decoration-thickness:2px}
+#project-notes .close {right:10px;top:10px}
+@media(prefers-reduced-motion:no-preference) {
+  #project-notes[open] {animation:open-note .2s ease-out}
+  @keyframes open-note {
+    from {opacity:0;transform:translateY(8px)}
+  }
+}
+#papers {
+  width:min(90vw,490px);
+  padding:36px;
+  font-size:17px;
+  line-height:1.4;
+}
+#papers h2 {font-size:20px;letter-spacing:-.04em;margin:0 0 1.3em}
+#papers a {color:var(--blue);font-size:1.42em;line-height:1.16;display:block;letter-spacing:-.038em;font-weight:500}
+#papers a:hover {text-decoration:underline;text-underline-offset:.13em}
+#papers p {margin-top:1em;color:var(--small)}
+.close {position:absolute;right:16px;top:16px;width:44px;height:44px;font-size:30px}
+@media(max-width:900px) {
+  :root {--stage:clamp(132px,24vw,208px)}
+  .projects {width:min(95vw,650px);grid-template-columns:repeat(2,1fr);row-gap:clamp(30px,7.5vw,60px)}
+  .sprite {width:min(32vw,178px)}
+  .project:nth-child(even) {margin-top:-2.8vw}
+  header {font-size:15px}
+  nav {gap:1.35em}
+  main {gap:38px}
+}
+@media(max-width:580px) {
+  header {flex-direction:column;gap:6px;padding:16px 10px 0}
+  nav {gap:1.8em;font-size:14px}
+  .name {font-size:18px}
+  main {padding:16px 0 32px;gap:30px}
+  h1 {font-size:12.2vw;margin:.16em auto .32em}
+  .intro p {font-size:clamp(15px,4.2vw,18px);max-width:27em;margin:auto;padding:0 14px}
+  .project {padding:0 3px}
+  .project strong {font-size:clamp(15px,4.35vw,22px)}
+  .desc {font-size:clamp(13px,3.5vw,16px)}
+  .score {font-size:16px}
+  #papers {padding:28px 24px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .sprite {transition:none}
+  .project:is(:hover,:focus-visible) .sprite {transform:rotate(var(--tilt)) scale(var(--scale,1))}
+}

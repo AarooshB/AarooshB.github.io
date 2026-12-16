@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aaroosh Balakrishnan, computer engineering at UCLA. Agentic behavior detection, Along, Stanford Medicine and SpeakEEG.">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Aaroosh Balakrishnan</title>
+  <link rel="icon" type="image/png" href="assets/aaroosh.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="signal.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 16 16">
+      <path d="M2 14 14 2M3 2h11v11" stroke="currentColor" stroke-width="1.9" fill="none"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="name">Aaroosh Balakrishnan</div>
+    <nav aria-label="Links">
+      <button popovertarget="papers">Publications</button>
+      <a href="https://github.com/AarooshB" target="_blank" rel="noopener">GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+      <a href="https://www.linkedin.com/in/aaroosh-balakrishnan-5a7974303/" target="_blank" rel="noopener">LinkedIn<svg aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="stage">
+        <canvas id="signal" tabindex="0" role="button" aria-label="Play with the waveform" aria-describedby="wave-help" title="Drag and release to pluck the wave"></canvas>
+        <span id="wave-help" hidden>Drag and release the wave, or press Space or Enter to pluck it. Use the left and right arrow keys to change its shape. Escape resets it.</span>
+        <button class="portrait" aria-label="Juggle a soccer ball" title="Keep it up!">
+          <img src="assets/aaroosh.png" alt="Pixel portrait of Aaroosh" width="1254" height="1254" fetchpriority="high">
+        </button>
+        <span class="score" role="status"></span>
+        <svg class="ball" aria-hidden="true" viewBox="0 0 20 20">
+          <path fill="#f8fbff" stroke="#121c44" stroke-width="1.4" d="M7 1h6v1h3v2h2v3h1v6h-1v3h-2v2h-3v1H7v-1H4v-2H2v-3H1V7h1V4h2V2h3z"/>
+          <path fill="#121c44" d="m10 6 4 3-2 4H8L6 9zM8 1h4v2H8zM2 5l3 1-2 4H1zm16 0-3 1 2 4h2zM4 17l1-3 3 2-1 3zm12 0-1-3-3 2 1 3z"/>
+          <path stroke="#121c44" stroke-width=".85" d="M10 8V2m-6 5 5 3m3 0 4-3m-7 5-3 4m5-4 3 4"/>
+        </svg>
+      </div>
+      <h1>Hi, I’m Aaroosh.</h1>
+      <p>I study computer engineering at UCLA.<br>Right now, I’m building AI agents and learning how to spot them.</p>
+    </div>
+    <section class="projects" aria-label="Projects">
+      <button class="project" aria-haspopup="dialog" data-project="alertgym">
+        <span class="sprite" aria-hidden="true"></span>
+        <strong>AlertGym</strong>
+        <span class="desc">Agentic behavior detection</span>
+      </button>
+      <button class="project" aria-haspopup="dialog" data-project="along">
+        <span class="sprite" aria-hidden="true"></span>
+        <strong>Along</strong>
+        <span class="desc">Scheduling by text</span>
+      </button>
+      <button class="project" aria-haspopup="dialog" data-project="stanford">
+        <span class="sprite" aria-hidden="true"></span>
+        <strong>Stanford Medicine</strong>
+        <span class="desc">Clinical trials from home</span>
+      </button>
+      <button class="project" aria-haspopup="dialog" data-project="speakeeg">
+        <span class="sprite" aria-hidden="true"></span>
+        <strong>SpeakEEG</strong>
+        <span class="desc">Choosing words with EEG</span>
+      </button>
+    </section>
+  </main>
+  <dialog id="project-notes" aria-labelledby="project-title">
+    <div class="page">
+      <button class="close" aria-label="Close project" autofocus>×</button>
+      <h2 id="project-title"></h2>
+      <article id="alertgym" hidden>
+        <p>I’m studying how to tell whether a person or an AI agent is using a work account.</p>
+        <p>In AlertGym, I trained agents to investigate simulated login alerts. Each lookup costs points, but stopping too soon can mean missing a suspicious login. I helped design the scenarios and rewards to test when another clue is worth the cost.</p>
+        <a href="https://github.com/AarooshB/AlertGym" target="_blank" rel="noopener">View AlertGym on GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+      </article>
+      <article id="along" hidden>
+        <p>I’m building Along, an agent harness that turns a team’s text messages into a draft work schedule.</p>
+        <p>Say someone texts “I can’t work Saturday” and later adds “Actually, Saturday morning works.” Along remembers the correction. It checks the team’s availability against staffing rules and shows the manager which shifts still need someone.</p>
+      </article>
+      <article id="stanford" hidden>
+        <p>At Stanford Medicine, I worked with families and researchers on a clinical trials app for people with SYNGAP1-related disorders. Families can log seizures, symptoms and readings from wearable devices between clinic visits.</p>
+        <p>I built the app in React Native and connected it to a Django backend. For a planned pilot with at least 25 families, I added an audit trail so researchers could trace changes to each record.</p>
+      </article>
+      <article id="speakeeg" hidden>
+        <p>Rishabh Shah and I built a way to select a word without speaking or typing. We used a four-channel Muse EEG headset and kept the whole setup to about $500.</p>
+        <p>As the user focuses on a word, my software filters noise out of the recording and looks for a brief electrical response called the P300. In our tests, it detected that response with roughly 85% accuracy.</p>
+        <a href="https://doi.org/10.1109/IWAIN66498.2025.11412156" target="_blank" rel="noopener">Read our paper on IEEE Xplore<svg aria-hidden="true"><use href="#external"/></svg></a>
+      </article>
+    </div>
+  </dialog>
+  <aside popover id="papers" aria-label="Publications">
+    <button class="close" popovertarget="papers" popovertargetaction="hide" aria-label="Close publications">×</button>
+    <h2>Publications</h2>
+    <a href="https://doi.org/10.1109/IWAIN66498.2025.11412156" target="_blank" rel="noopener">SpeakEEG: A low-cost word-based P300 brain-computer interface<svg aria-hidden="true"><use href="#external"/></svg></a>
+    <p>Rishabh Shah and Aaroosh Balakrishnan</p>
+    <p>International Workshop on Artificial Intelligence for Neuroscience (IWAIN), 2025</p>
+  </aside>
+</body>
+</html>
