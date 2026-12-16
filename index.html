@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Aaroosh Balakrishnan, computer engineering at UCLA. AlertGym, Along, Bruin Strategy, Stanford Medicine and SpeakEEG.">
+  <meta name="description" content="Aaroosh Balakrishnan, computer engineering at UCLA. AlertGym, Along, Bruin Strategy, Stanford Medicine, SpeakEEG and real-time speech emotion recognition (SER).">
   <meta name="theme-color" content="#f4f7fc">
   <title>Aaroosh Balakrishnan</title>
   <link rel="icon" type="image/png" href="assets/aaroosh.png">
-  <link rel="stylesheet" href="styles.css?v=bruin">
-  <script defer src="signal.js?v=bruin"></script>
+  <link rel="stylesheet" href="styles.css?v=ser">
+  <script defer src="signal.js?v=ser"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -68,6 +68,11 @@
         <strong>SpeakEEG</strong>
         <span class="desc">Choosing words with EEG</span>
       </button>
+      <button class="project" aria-haspopup="dialog" data-project="ser">
+        <span class="sprite" aria-hidden="true"></span>
+        <strong>SER</strong>
+        <span class="desc">Speech emotion recognition</span>
+      </button>
     </section>
   </main>
   <dialog id="project-notes" aria-labelledby="project-title">
@@ -96,6 +101,11 @@
         <p>Rishabh Shah and I built a way to select a word without speaking or typing. We used a four-channel Muse EEG headset and kept the whole setup to about $500.</p>
         <p>As the user focuses on a word, my software filters noise out of the recording and looks for a brief electrical response called the P300. In our tests, it detected that response with roughly 85% accuracy.</p>
         <a href="https://doi.org/10.1109/IWAIN66498.2025.11412156" target="_blank" rel="noopener">Read our paper on IEEE Xplore<svg aria-hidden="true"><use href="#external"/></svg></a>
+      </article>
+      <article id="ser" hidden>
+        <p>The same “okay” can sound happy, angry or surprised. I built a speech emotion recognition model that listens to live audio and predicts which of six emotions a speaker is expressing.</p>
+        <p>I paired DistilHuBERT with a small classifier designed to run on an NVIDIA Jetson. Across six rounds of testing, the model reached 74.7% accuracy on speakers it hadn’t heard during training.</p>
+        <a href="https://github.com/AarooshB/SERproject" target="_blank" rel="noopener">View SER on GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
       </article>
     </div>
   </dialog>

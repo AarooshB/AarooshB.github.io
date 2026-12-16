@@ -133,6 +133,8 @@ function wave(now) {
       if (weights.bruin) y += weights.bruin * (.84*k*cos((Math.abs(t)-1.42)*3.5)+.21*sin(5*t+angle+twist))
       if (weights.stanford) y += weights.stanford * ((arch*1.45-.55)*cos(twist*.67)+.29*k)
       if (weights.speakeeg) y += weights.speakeeg * (spike*.82+.22*sin(v*4+twist)+.15*k)
+      // Vary the amplitude in short bursts like syllables in a speech recording.
+      if (weights.ser) y += weights.ser * (.2 + .8*sin(4*t+angle)**2) * (.85*sin(13*t+twist+angle)+.18*k)
       const value = s.spread*y + s.bend
       // Compress only the peaks that would otherwise clip the canvas.
       const limit = Math.abs(value) - 1
